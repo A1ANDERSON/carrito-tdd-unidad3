@@ -9,7 +9,11 @@ export function calcularSubtotal(carrito) {
 }
 
 export function calcularTotal(carrito, descuento) {
+  if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) {
+    throw new RangeError('El descuento debe estar entre 0 y 100.');
+  }
+
   const subtotal = calcularSubtotal(carrito);
-  const montoDescuento = (subtotal * descuento) / 100;
+  const montoDescuento = subtotal * (descuento / 100);
   return subtotal - montoDescuento;
 }

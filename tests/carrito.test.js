@@ -34,3 +34,19 @@ it('calcula el total con un descuento del 10 %', () => {
 
   expect(total).toBeCloseTo(22.5, 2);
 });
+
+const carritoParaDescuentos = [
+  { id: 'P01', nombre: 'Cuaderno', precio: 10, cantidad: 2 },
+];
+
+it.each([
+  [0, 20],
+  [100, 0],
+])('con un descuento del %i por ciento el total es %i', (descuento, esperado) => {
+  expect(calcularTotal(carritoParaDescuentos, descuento)).toBe(esperado);
+});
+
+it.each([-1, 101])('rechaza el descuento de %i por ciento', (descuento) => {
+  expect(() => calcularTotal(carritoParaDescuentos, descuento))
+    .toThrow(/entre 0 y 100/);
+});
