@@ -7,3 +7,7 @@ export function calcularSubtotal(carrito) {
     return subtotal + producto.precio * producto.cantidad;
   }, 0);
 }
+
+export function calcularTotal(carrito, descuento) {
+  return calcularSubtotal(carrito);
+}
