@@ -81,3 +81,40 @@ it("elimina solo el producto con el ID indicado", () => {
   expect(resultado).toEqual([lapiz]);
   expect(carrito).toEqual([cuaderno, lapiz]);
 });
+
+const productoParaValidar = {
+  id: "P01",
+  nombre: "Cuaderno",
+  precio: 10,
+  cantidad: 2,
+};
+
+it("rechaza un producto con precio negativo", () => {
+  const producto = { ...productoParaValidar, precio: -1 };
+
+  expect(() => agregarProducto([], producto)).toThrow(
+    /precio.*mayor o igual a 0/i,
+  );
+});
+
+it.each([0, -1, 1.5])(
+  "rechaza agregar un producto con cantidad %s",
+  (cantidad) => {
+    const producto = { ...productoParaValidar, cantidad };
+
+    expect(() => agregarProducto([], producto)).toThrow(
+      /cantidad.*entero positivo/i,
+    );
+  },
+);
+
+it.each([0, -1, 1.5])(
+  "rechaza actualizar un producto a cantidad %s",
+  (cantidad) => {
+    const carrito = [productoParaValidar];
+
+    expect(() => actualizarCantidad(carrito, "P01", cantidad)).toThrow(
+      /cantidad.*entero positivo/i,
+    );
+  },
+);

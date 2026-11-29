@@ -1,4 +1,9 @@
 export function agregarProducto(carrito, producto) {
+  if (!Number.isFinite(producto.precio) || producto.precio < 0) {
+    throw new RangeError("El precio debe ser un número mayor o igual a 0.");
+  }
+
+  validarCantidad(producto.cantidad);
   return [...carrito, producto];
 }
 
@@ -18,6 +23,7 @@ export function calcularTotal(carrito, descuento) {
 }
 
 export function actualizarCantidad(carrito, id, cantidad) {
+  validarCantidad(cantidad);
   return carrito.map((producto) => {
     if (producto.id === id) {
       return { ...producto, cantidad };
@@ -29,4 +35,10 @@ export function actualizarCantidad(carrito, id, cantidad) {
 
 export function eliminarProducto(carrito, id) {
   return carrito.filter((producto) => producto.id !== id);
+}
+
+function validarCantidad(cantidad) {
+  if (!Number.isInteger(cantidad) || cantidad <= 0) {
+    throw new RangeError("La cantidad debe ser un entero positivo.");
+  }
 }
