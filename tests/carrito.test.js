@@ -1,5 +1,5 @@
 import {expect, it} from "vitest";
-import { agregarProducto, calcularSubtotal, calcularTotal } from '../src/carrito.js';
+import { agregarProducto, calcularSubtotal, calcularTotal, actualizarCantidad } from '../src/carrito.js';
 
 it("agrega un producto a un carrito vacio", () => {
     //Arrange: Se prepara los datos
@@ -49,4 +49,14 @@ it.each([
 it.each([-1, 101])('rechaza el descuento de %i por ciento', (descuento) => {
   expect(() => calcularTotal(carritoParaDescuentos, descuento))
     .toThrow(/entre 0 y 100/);
+});
+
+it('actualiza la cantidad de un producto por su ID', () => {
+  const producto = { id: 'P01', nombre: 'Cuaderno', precio: 10, cantidad: 2 };
+  const carrito = [producto];
+
+  const resultado = actualizarCantidad(carrito, 'P01', 3);
+
+  expect(resultado).toEqual([{ ...producto, cantidad: 3 }]);
+  expect(carrito[0].cantidad).toBe(2);
 });
