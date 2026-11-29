@@ -1,3 +1,5 @@
 export function agregarProducto(carrito, producto) {
-  return carrito;
+  const carritoActualizado = carrito.slice();
+  carritoActualizado.push(producto);
+  return carritoActualizado;
 }
