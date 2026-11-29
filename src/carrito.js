@@ -9,5 +9,6 @@ export function calcularSubtotal(carrito) {
 }
 
 export function calcularTotal(carrito, descuento) {
-  return calcularSubtotal(carrito);
+  const subtotal = calcularSubtotal(carrito);
+  return subtotal - (subtotal * descuento) / 100;
 }
