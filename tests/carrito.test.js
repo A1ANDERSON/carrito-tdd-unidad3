@@ -118,3 +118,12 @@ it.each([0, -1, 1.5])(
     );
   },
 );
+
+it("conserva los otros productos al actualizar una cantidad", () => {
+  const cuaderno = { id: "P01", nombre: "Cuaderno", precio: 10, cantidad: 2 };
+  const lapiz = { id: "P02", nombre: "Lápiz", precio: 5, cantidad: 1 };
+
+  const resultado = actualizarCantidad([cuaderno, lapiz], "P01", 3);
+
+  expect(resultado).toEqual([{ ...cuaderno, cantidad: 3 }, lapiz]);
+});
