@@ -26,3 +26,7 @@ export function actualizarCantidad(carrito, id, cantidad) {
     return producto;
   });
 }
+
+export function eliminarProducto(carrito, id) {
+  return carrito.filter((producto) => producto.id !== id);
+}
