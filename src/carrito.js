@@ -24,12 +24,10 @@ export function calcularTotal(carrito, descuento) {
 
 export function actualizarCantidad(carrito, id, cantidad) {
   validarCantidad(cantidad);
-  return carrito.map((producto) => {
-    if (producto.id === id) {
-      return { ...producto, cantidad };
-    }
 
-    return producto;
+  return carrito.map((producto) => {
+    const coincideId = producto.id === id;
+    return coincideId ? { ...producto, cantidad } : producto;
   });
 }
 
