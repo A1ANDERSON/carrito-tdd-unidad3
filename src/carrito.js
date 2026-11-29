@@ -3,11 +3,7 @@ export function agregarProducto(carrito, producto) {
 }
 
 export function calcularSubtotal(carrito) {
-  let subtotal = 0;
-
-  for (const producto of carrito) {
-    subtotal += producto.precio * producto.cantidad;
-  }
-
-  return subtotal;
+  return carrito.reduce((subtotal, producto) => {
+    return subtotal + producto.precio * producto.cantidad;
+  }, 0);
 }
